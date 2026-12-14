@@ -681,7 +681,14 @@ export default function Home() {
     function handleKey(event: KeyboardEvent) {
       if (panel || !currentCard) return;
       const target = event.target as HTMLElement;
-      if (["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(target.tagName)) {
+      if (
+        event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+        target.isContentEditable || target.closest("input, select, textarea")
+      ) {
+        return;
+      }
+      const focusedButton = target.closest("button");
+      if (focusedButton && !focusedButton.matches(".reveal-button, .rating-button")) {
         return;
       }
       const ratings: Rating[] = ["again", "hard", "good", "easy"];
@@ -1001,7 +1008,7 @@ export default function Home() {
                 className="reveal-button"
                 onClick={() => setRevealedCardId(currentCard.id)}
               >
-                Show answer <kbd>Space</kbd> <kbd>1–4</kbd>
+                Show answer <kbd>Space</kbd>
               </button>
             ) : (
               <div className="rating-grid" aria-label="Rate your recall">
